@@ -1,6 +1,6 @@
 {
     "name": "@asicupv/paella-opencast-plugins",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "type": "module",
     "repository": {
         "type": "git",
@@ -38,7 +38,7 @@
     },
     "devDependencies": {
         "@asicupv/paella-extra-plugins": "^2.9.4",
-        "@asicupv/paella-opencast-core": "^2.0.8",
+        "@asicupv/paella-opencast-core": "^2.0.9",
         "@asicupv/paella-user-tracking": "^2.4.4",
         "typescript": "^6.0.3",
         "vite": "^8.4.1",

@@ -1,6 +1,6 @@
 {
     "name": "@asicupv/opencast-engage-paella-player",
-    "version": "8.0.7",
+    "version": "8.0.8",
     "type": "module",
     "repository": {
         "type": "git",
@@ -34,8 +34,8 @@
         "@asicupv/paella-embedapi": "^2.12.1",
         "@asicupv/paella-extra-plugins": "^2.9.4",
         "@asicupv/paella-opencast-component": "2.0.6",
-        "@asicupv/paella-opencast-core": "2.0.8",
-        "@asicupv/paella-opencast-plugins": "2.1.0",
+        "@asicupv/paella-opencast-core": "2.0.9",
+        "@asicupv/paella-opencast-plugins": "2.1.1",
         "@asicupv/paella-opencast-skin": "2.0.2",
         "@asicupv/paella-slide-plugins": "^2.6.2",
         "@asicupv/paella-video-plugins": "^2.5.3",
