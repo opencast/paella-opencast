@@ -1,5 +1,19 @@
 # @asicupv/paella-opencast-core
 
+## 2.0.9
+
+### Patch Changes
+
+- Adds the `mainAudioContent` conversion option, set under `opencast.conversionConfig` in `config.json`, to choose which content (main flavor) is marked as the `mainAudio` stream instead of always taking the first one with audio. It takes the content name, such as `presentation`, and falls back to the previous behavior, with a warning, when that content has no audio track.
+
+    Fix: Pass the configured `opencast.conversionConfig` to the `EventConversor` when building the video manifest. It was ignored before, so only the `downloads` plugin applied its conversion options.
+
+    The Opencast player configuration now sets `mainAudioContent` to `presenter` explicitly, replacing the disabled `__mainAudioContent` key.
+
+- Adds `asOpencastPlayer(player)` to `@asicupv/paella-opencast-core`. It returns the player as an `OpencastPaellaPlayer` after checking it with `instanceof`, and throws an `Error` naming what it received otherwise.
+
+    The Opencast plugins and the default `loadConfigFunc` / `getVideoIdFunc` callbacks now use that check instead of an unchecked downcast. A plugin that genuinely needs the Opencast API (`getEvent()`, `getUrlFromOpencastServer()`, `opencastAuth`) now fails immediately with a clear message when it is handed a plain `Paella`, instead of failing later inside paella-core with a `getEvent is not a function` style error.
+
 ## 2.0.8
 
 ### Patch Changes

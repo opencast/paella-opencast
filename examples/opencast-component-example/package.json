@@ -18,6 +18,6 @@
     },
     "dependencies": {
         "@asicupv/paella-opencast-component": "^2.0.6",
-        "@asicupv/paella-opencast-core": "^2.0.8"
+        "@asicupv/paella-opencast-core": "^2.0.9"
     }
 }
