@@ -84,7 +84,8 @@ export default class OpencastEventDetailsPlugin extends TableInfoPopUpPlugin<Ope
     async getContentTableInfo(): Promise<ContentTableInfo> {
         const metadata = this.player.videoManifest.metadata as Event['metadata'];
         const hasOpencastUrl =
-            (this.player as OpencastPaellaPlayer).opencastPresentationUrl != null;
+            this.player instanceof OpencastPaellaPlayer &&
+            this.player.opencastPresentationUrl != null;
 
         const engageQueryUrl = this.config.engageQueryUrl || DEFAULT_ENGAGE_QUERY_URL;
         const engageSeriesUrl = this.config.engageSeriesUrl || DEFAULT_ENGAGE_SERIES_URL;

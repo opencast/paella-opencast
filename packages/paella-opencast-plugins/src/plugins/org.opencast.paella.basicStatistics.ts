@@ -1,6 +1,6 @@
 import { EventLogPlugin, Events } from '@asicupv/paella-core';
 import OpencastPaellaPluginsModule from './OpencastPaellaPluginsModule';
-import { OpencastPaellaPlayer } from '@asicupv/paella-opencast-core';
+import { asOpencastPlayer, OpencastPaellaPlayer } from '@asicupv/paella-opencast-core';
 
 type StatisticEventType =
     'video:play' | 'video:resume' | 'video:pause' | 'video:seek' | 'video:watched';
@@ -119,7 +119,7 @@ export default class OpencastBasicStatisticsPlugin extends EventLogPlugin {
     }
 
     async onEvent(event: Events, params: any) {
-        const ocPlayer = this.player as OpencastPaellaPlayer;
+        const ocPlayer = asOpencastPlayer(this.player);
         const metadata = ocPlayer.getEvent().metadata;
 
         const itemId = metadata?.id;
@@ -281,7 +281,7 @@ export default class OpencastBasicStatisticsPlugin extends EventLogPlugin {
         let sent = false;
 
         try {
-            const ocPlayer = this.player as OpencastPaellaPlayer;
+            const ocPlayer = asOpencastPlayer(this.player);
             const url = ocPlayer.getUrlFromOpencastServer('/basic-statistics/clientPush');
 
             if (!url) {

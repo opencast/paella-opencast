@@ -113,3 +113,44 @@ export class OpencastPaellaPlayer extends Paella {
         }
     }
 }
+
+/**
+ * Narrows a generic `Paella` reference to the Opencast subclass.
+ *
+ * paella-core types the player it hands to plugins and to the default callbacks as the
+ * base `Paella`, but this package only ever runs against an `OpencastPaellaPlayer`.
+ * Writing that as `player as OpencastPaellaPlayer` hides a real invariant behind a
+ * compile-time lie: a wrong instance shows up much later as `getEvent is not a
+ * function`, far away from its cause. Checking it once here keeps the invariant
+ * enforceable and fails at the boundary with a readable message.
+ *
+ * @param player Player reference to narrow.
+ * @returns The same instance, typed as `OpencastPaellaPlayer`.
+ * @throws If the value is not an `OpencastPaellaPlayer`.
+ */
+export function asOpencastPlayer(player: Paella | null | undefined): OpencastPaellaPlayer {
+    if (player instanceof OpencastPaellaPlayer) {
+        return player;
+    }
+    throw new Error(
+        `Expected an OpencastPaellaPlayer but received ${describeRejected(player)}. ` +
+            'The Opencast plugins and default callbacks only work with the player created by @asicupv/paella-opencast-core.',
+    );
+}
+
+/**
+ * Describes a rejected value for the error message.
+ *
+ * The constructor name is deliberately not used: the published paella-core bundle is
+ * minified, so it would print a mangled name such as `mi` instead of something a
+ * developer can act on.
+ */
+function describeRejected(player: unknown): string {
+    if (player === null || player === undefined) {
+        return String(player);
+    }
+    if (typeof player !== 'object') {
+        return `a value of type "${typeof player}"`;
+    }
+    return 'an object that is not an OpencastPaellaPlayer';
+}

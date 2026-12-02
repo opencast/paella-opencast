@@ -6,6 +6,7 @@ import {
     runPopUpButtonPluginTests,
 } from './utils/buttonPluginTests';
 import { createMockOCPlayer, createMockPlayer } from './__mocks__/mockPlayer';
+import { Paella } from '@asicupv/paella-core';
 import { OpencastPaellaPlayer } from '@asicupv/paella-opencast-core';
 
 // Mock del icono SVG
@@ -97,6 +98,17 @@ describe('DescriptionPlugin', () => {
             const result = plugin.applyTemplate(input, { q: 'speaker' });
             expect(result).toBe(input);
         });
+    });
+
+    test('should not throw and should render people as plain text for a non-Opencast player', async () => {
+        // The Opencast links are optional here: a plain Paella must degrade to text, not fail.
+        Object.setPrototypeOf(mockOcPlayer, Paella.prototype);
+
+        const result = await plugin.getContentTableInfo();
+        const rows = result.table.flatMap((category) => category.rows);
+        const presenters = rows.find((row) => row.key === 'Presenter(s)');
+
+        expect(presenters).toEqual({ key: 'Presenter(s)', value: 'John Doe, Jane Smith' });
     });
 
     describe('getContentTableInfo()', () => {

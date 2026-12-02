@@ -1,6 +1,6 @@
 import { Paella, type InitParams, type Manifest } from '@asicupv/paella-core';
 import { type OpencastAuth } from './OpencastAuth';
-import type { OpencastPaellaConfig, OpencastPaellaPlayer } from './OpencastPaellaPlayer';
+import { asOpencastPlayer, type OpencastPaellaConfig } from './OpencastPaellaPlayer';
 import { ensureArray, getHashOrUrlParameter } from './utils';
 import type { ConversionConfig } from './EventConversor/EventConversor';
 import { opencastSearchResultToPaellaManifest } from './EventConversor/EngageEventConversor';
@@ -21,7 +21,7 @@ export async function defaultLoadConfigFunc(
     configUrl: string,
     player: Paella,
 ): Promise<OpencastPaellaConfig> {
-    const ocPlayer = player as OpencastPaellaPlayer;
+    const ocPlayer = asOpencastPlayer(player);
     const ocInitParams = ocPlayer.initParams as OpencastInitParams;
 
     let paellaConfig: OpencastPaellaConfig;
@@ -68,7 +68,7 @@ export async function defaultGetVideoIdFunc(
     config: OpencastPaellaConfig,
     player: Paella,
 ): Promise<string | null> {
-    const ocPlayer = player as OpencastPaellaPlayer;
+    const ocPlayer = asOpencastPlayer(player);
     const ocInitParams = ocPlayer.initParams as OpencastInitParams;
 
     const videoId =
@@ -88,7 +88,7 @@ export async function defaultLoadVideoManifestFunc(
         '================== loadVideoManifest ==================',
         '@asicupv/paella-opencast-core',
     );
-    const ocPlayer = player as OpencastPaellaPlayer;
+    const ocPlayer = asOpencastPlayer(player);
     const ocInitParams = ocPlayer.initParams as OpencastInitParams;
     const conversionConfig: ConversionConfig = config?.opencast?.conversionConfig ?? {};
 

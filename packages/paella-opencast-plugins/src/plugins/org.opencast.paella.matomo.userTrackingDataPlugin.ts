@@ -34,10 +34,7 @@ export default class OpencastMatomoUserTrackingDataPlugin extends MatomoUserTrac
     }
 
     async getCurrentUserId(): Promise<string | null> {
-        const ocPlayer =
-            this.player instanceof OpencastPaellaPlayer
-                ? (this.player as OpencastPaellaPlayer)
-                : null;
+        const ocPlayer = this.player instanceof OpencastPaellaPlayer ? this.player : null;
         try {
             if (this.config.logUserId && this.opencastUserName === undefined) {
                 this.opencastUserName = await ocPlayer?.opencastAuth.getLoggedUserName();

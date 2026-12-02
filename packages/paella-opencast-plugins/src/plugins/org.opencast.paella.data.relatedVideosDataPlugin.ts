@@ -1,5 +1,6 @@
 import { DataPlugin, type DataPluginConfig } from '@asicupv/paella-core';
 import {
+    asOpencastPlayer,
     ensureArray,
     OpencastPaellaPlayer,
     opencastSearchResultToOpencastPaellaEvent,
@@ -78,7 +79,7 @@ export default class OpencastRelatedVideosDataPlugin extends DataPlugin<
         };
 
         try {
-            const ocPlayer = this.player as OpencastPaellaPlayer;
+            const ocPlayer = asOpencastPlayer(this.player);
             const metadata = ocPlayer.getEvent().metadata;
             if (metadata?.series == null) {
                 return noneEvents;
@@ -117,7 +118,7 @@ export default class OpencastRelatedVideosDataPlugin extends DataPlugin<
         series,
         limit,
     }: { episodeId?: string; series?: string; limit?: number } = {}): Promise<Event[]> {
-        const ocPlayer = this.player as OpencastPaellaPlayer;
+        const ocPlayer = asOpencastPlayer(this.player);
         const url = ocPlayer.getUrlFromOpencastServer(
             `/search/episode.json?id=${episodeId ?? ''}&sid=${series ?? ''}&limit=${limit ?? 100}&sort=created%20desc`,
         );
