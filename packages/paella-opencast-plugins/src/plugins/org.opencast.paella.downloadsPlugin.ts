@@ -1,5 +1,6 @@
 import { Paella, type MenuButtonPluginConfig } from '@asicupv/paella-core';
 import {
+    asOpencastPlayer,
     EventConversor,
     OpencastPaellaPlayer,
     type OpencastPaellaConfig,
@@ -193,7 +194,7 @@ export default class OpencastDownloadsPlugin extends MenuGroupButtonPlugin {
     }
 
     async getDownloadableContent(): Promise<MenuGroupItem[]> {
-        const ocPlayer = this.player as OpencastPaellaPlayer;
+        const ocPlayer = asOpencastPlayer(this.player);
         const event = ocPlayer.getEvent();
 
         const tracks: Track[] = event.tracks ?? [];

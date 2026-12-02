@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import OpencastMatomoUserTrackingDataPlugin from '../src/plugins/org.opencast.paella.matomo.userTrackingDataPlugin';
+import { Paella } from '@asicupv/paella-core';
 import { OpencastPaellaPlayer } from '@asicupv/paella-opencast-core';
 import { runDataPluginTests, runPluginOnlyInOpencastTests } from './utils/buttonPluginTests';
 import { createMockOCPlayer } from './__mocks__/mockPlayer';
@@ -92,6 +93,20 @@ describe('OpencastMatomoUserTrackingDataPlugin', () => {
 
         expect(userId).toBeNull();
         expect(mockOcPlayer.opencastAuth.getLoggedUserName).not.toHaveBeenCalled();
+        // A plain Paella is an expected configuration, not an error to report.
+        expect(mockOcPlayer.log.error).not.toHaveBeenCalled();
+    });
+
+    test('should return null without touching opencastAuth for a non-Opencast player', async () => {
+        vi.spyOn(plugin, 'config', 'get').mockReturnValue({ logUserId: true });
+        Object.setPrototypeOf(mockOcPlayer, Paella.prototype);
+
+        const userId = await plugin.getCurrentUserId();
+
+        expect(userId).toBeNull();
+        expect(mockOcPlayer.opencastAuth.getLoggedUserName).not.toHaveBeenCalled();
+        // A plain Paella is an expected configuration, not an error to report.
+        expect(mockOcPlayer.log.error).not.toHaveBeenCalled();
     });
 
     test('should log error and return null when getLoggedUserName throws', async () => {

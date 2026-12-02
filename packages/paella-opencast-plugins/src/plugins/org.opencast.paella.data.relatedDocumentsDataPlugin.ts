@@ -1,5 +1,5 @@
 import { DataPlugin, type DataPluginConfig } from '@asicupv/paella-core';
-import { OpencastPaellaPlayer } from '@asicupv/paella-opencast-core';
+import { asOpencastPlayer, OpencastPaellaPlayer } from '@asicupv/paella-opencast-core';
 import type { RelatedDocument, RelatedDocuments } from '@asicupv/paella-extra-plugins';
 import OpencastPaellaPluginsModule from './OpencastPaellaPluginsModule';
 
@@ -47,7 +47,7 @@ export default class OpencastRelatedDocumentsDataPlugin extends DataPlugin<
     }
 
     async read(_context: string, _key: string): Promise<RelatedDocuments> {
-        const ocPlayer = this.player as OpencastPaellaPlayer;
+        const ocPlayer = asOpencastPlayer(this.player);
         const ocEvent = ocPlayer.getEvent();
         const attachments = ocEvent?.attachments || [];
         const tracks = ocEvent?.tracks || [];

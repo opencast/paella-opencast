@@ -1,5 +1,5 @@
 import { ButtonPlugin } from '@asicupv/paella-core';
-import { OpencastPaellaPlayer } from '@asicupv/paella-opencast-core';
+import { asOpencastPlayer, OpencastPaellaPlayer } from '@asicupv/paella-opencast-core';
 import OpencastPaellaPluginsModule from './OpencastPaellaPluginsModule';
 import AccountIcon from './icons/account.svg?raw';
 
@@ -56,7 +56,7 @@ export default class OpencastLoginPlugin extends ButtonPlugin {
     }
 
     async action() {
-        const ocPlayer: OpencastPaellaPlayer = this.player as OpencastPaellaPlayer;
+        const ocPlayer = asOpencastPlayer(this.player);
         await ocPlayer.opencastAuth.auth();
     }
 }
